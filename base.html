@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Pete's</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>PIZZA PETE's</h1>
+        {% if current_user.is_authenticated %}
+        <div class="navbar">
+            <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">HOME</a>
+            <a href="{{ url_for('cart') }}" class="{{ 'active' if request.endpoint == 'cart' else '' }}">ORDER ({{ cart_count|default(0) }})</a>
+            <a href="{{ url_for('account') }}" class="{{ 'active' if request.endpoint == 'account' else '' }}">ACCOUNT</a>
+            <a href="{{ url_for('logout') }}">LOGOUT</a>
+        </div>
+        {% else %}
+            {% if request.endpoint == 'login' %}
+            <div class="auth-links">
+                <a href="{{ url_for('register') }}">Don't Have an Account? Register</a>
+            </div>
+            {% else %}
+            <div class="auth-links">
+                <a href="{{ url_for('login') }}">Already Have an Account? Login</a>
+            </div>
+            {% endif %}
+        {% endif %}
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

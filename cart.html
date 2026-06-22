@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align: center;">YOUR ORDER</h2>
+
+{% if cart %}
+    {% for item in cart %}
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; background: #fafafa;">
+        <p><strong>METHOD:</strong> {{ item.method }}</p>
+        <p><strong>Qty:</strong> {{ item.qty }}</p>
+        <p><strong>Size:</strong> {{ item.size }}</p>
+        <p><strong>Crust:</strong> {{ item.crust }}</p>
+        <p><strong>Toppings:</strong> {{ item.toppings | join(', ') if item.toppings else 'None' }}</p>
+        <p style="text-align: right; font-weight: bold;">PRICE: ${{ "%.2f"|format(item.price) }}</p>
+    </div>
+    {% endfor %}
+
+    <div class="order-summary">
+        <h3><span>TOTAL</span> <span>${{ "%.2f"|format(total) }}</span></h3>
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+            <a href="{{ url_for('clear_cart') }}" class="btn btn-secondary">START OVER</a>
+            <form method="POST" action="{{ url_for('cart') }}" style="margin: 0;">
+                <button type="submit" class="btn">PURCHASE</button>
+            </form>
+        </div>
+    </div>
+{% else %}
+    <p style="text-align: center;">Your order is currently empty.</p>
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{{ url_for('craft_pizza') }}" class="btn">CRAFT A PIZZA</a>
+    </div>
+{% endif %}
+
+{% endblock %}

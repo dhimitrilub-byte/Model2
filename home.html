@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align: center; margin-bottom: 30px;">QUICK OPTIONS</h2>
+
+<div class="quick-options">
+    <div class="option-card">
+        <p>Start a new order from scratch. Choose your size, crust, and toppings to build the perfect pizza.</p>
+        <a href="{{ url_for('craft_pizza') }}" class="btn">NEW ORDER</a>
+    </div>
+    
+    <div class="option-card">
+        <p>Craving your usual? Quickly re-order your saved favorite pizza with just one click.</p>
+        <a href="{{ url_for('account') }}" class="btn">RE-ORDER MY FAVE</a>
+    </div>
+    
+    <div class="option-card">
+        <p>Feeling adventurous? Let us build a random pizza for you. You might discover a new favorite!</p>
+        <a href="{{ url_for('surprise_me') }}" class="btn">SURPRISE ME</a>
+    </div>
+</div>
+{% endblock %}

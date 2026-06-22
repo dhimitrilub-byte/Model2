@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align: center;">CRAFT-A-PIZZA</h2>
+
+<form method="POST" action="{{ url_for('craft_pizza') }}" style="max-width: 600px; margin: 0 auto;">
+    <div class="form-group flex-row">
+        <label>METHOD:</label>
+        <select name="method">
+            <option value="CarryOut">CarryOut</option>
+            <option value="Delivery">Delivery</option>
+        </select>
+    </div>
+    
+    <div class="form-group flex-row">
+        <label>SIZE:</label>
+        <select name="size">
+            <option value="Small">Small</option>
+            <option value="Medium">Medium</option>
+            <option value="Large" selected>Large</option>
+            <option value="X-Large">X-Large</option>
+        </select>
+        
+        <label style="width: auto;">CRUST:</label>
+        <select name="crust">
+            <option value="Thin Crust">Thin Crust</option>
+            <option value="Regular">Regular</option>
+            <option value="Deep Dish">Deep Dish</option>
+            <option value="Stuffed Crust">Stuffed Crust</option>
+        </select>
+        
+        <label style="width: auto;">QTY:</label>
+        <select name="qty">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+    
+    <div class="form-group flex-row" style="align-items: flex-start;">
+        <label>TOPPINGS:</label>
+        <div class="toppings-grid" style="flex: 1;">
+            {% for topping in all_toppings %}
+            <div>
+                <input type="checkbox" name="toppings" value="{{ topping }}" id="top_{{ loop.index }}">
+                <label for="top_{{ loop.index }}" style="width: auto; font-weight: normal; margin: 0;">{{ topping }}</label>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="form-group" style="justify-content: center; margin-top: 20px;">
+        <button type="submit" class="btn" style="width: 100%;">ADD TO ORDER</button>
+    </div>
+</form>
+{% endblock %}
